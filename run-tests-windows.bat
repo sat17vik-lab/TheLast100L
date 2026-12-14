@@ -17,6 +17,8 @@ node tests\conspiracy-path.mjs exploit > test-log-exploit.txt 2>&1
 node tests\conspiracy-path.mjs hide    > test-log-hide.txt 2>&1
 echo === Test 5: endings G H I ===
 node tests\endings-ghi.mjs > test-log-endings.txt 2>&1
+echo === Test 6: The First Rain finale (rain catch, rebuild, 2052, message) ===
+node tests\first-rain.mjs > test-log-first-rain.txt 2>&1
 echo Done. Logs: test-log-*.txt, screenshots: test-shots\
 pause
 exit /b 0

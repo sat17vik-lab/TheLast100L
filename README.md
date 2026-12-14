@@ -36,11 +36,12 @@ WASD move · Shift run · Space jump · mouse look (click the view first) · E i
   - 6 conspiracy NPCs, each with their own trust and memory.
   - A secret pipeline, a factory decision and a hidden reservoir. The reservoir holds 30 L, is contaminated and finite, and needs purification and a pump repair.
   - Three paths: expose, exploit or hide.
-- **9 endings:** A–F, plus G (The Price of Power), H (The Silent Commander) and I (The Truth Will Prevail).
+- **The First Rain finale (hour 72):** the storm finally breaks and you get one playable minute to catch it. Open district valves (keys 1–4, max 2 at once) where AQUA says the rain is heaviest and refill the empty reservoirs. The city then builds rooftop rainwater harvesting, recharge pits and storage tanks and fixes its leaks. In **2052, ten years later**, the same city is green and has water. It closes with: *"The last 100 litres must never come. Save water today."*
+- **9 endings:** A–F, plus G (The Price of Power), H (The Silent Commander) and I (The Truth Will Prevail). Your ending card also shows the litres of rain you caught.
 - Save and continue, settings, how to play, and a Developers screen.
 
 ## Built and tested on Intel Windows
-See `WINDOWS_BUILD_AND_TEST_REPORT.txt`. The game was built from source and its automated tests were run on an Intel Core i7-13700H laptop running Windows 11: a full 72-hour playthrough, a conspiracy path and endings G/H/I.
+See `WINDOWS_BUILD_AND_TEST_REPORT.txt`. The game was built from source and its automated tests were run on an Intel Core i7-13700H laptop running Windows 11: a full 72-hour playthrough, a conspiracy path and endings G/H/I. A First Rain finale test (`tests/first-rain.mjs`) was added afterwards and is part of run-tests-windows.bat.
 
 To rebuild and re-test, run **run-tests-windows.bat** in the repository root. It needs Node.js 18+ and uses Microsoft Edge.
 

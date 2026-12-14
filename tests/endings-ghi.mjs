@@ -3,6 +3,7 @@ const b = await chromium.launch({ channel: process.env.BROWSER || 'msedge', head
 const errs = [];
 for (const E of ['G', 'H', 'I']) {
   const p = await b.newPage({ viewport: { width: 1366, height: 768 } }); p.on('pageerror', e => errs.push(E + ' ' + e.message));
+  await p.addInitScript(() => { window.__skipEpilogue = true; }); // First Rain finale has its own test (first-rain.mjs)
   await p.goto(GAME); await p.waitForTimeout(3500);
   await p.click('#mNew'); await p.waitForTimeout(800); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
   const r = await p.evaluate(E => { const s = game.sim; s.applyAllocation({ hospital: 30, residential: 30, industry: 15, public: 20 }); const c = s.cx;

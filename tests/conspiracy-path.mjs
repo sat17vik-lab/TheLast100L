@@ -5,6 +5,7 @@ const b = await chromium.launch({ channel: process.env.BROWSER || 'msedge', head
 const p = await b.newPage({ viewport: { width: 1366, height: 768 } });
 const errs = []; p.on('pageerror', e => errs.push('PAGEERROR: ' + e.message + '\n' + e.stack));
 p.on('console', m => { if (m.type() === 'error' && !m.text().includes('ERR_CONNECTION_REFUSED') && !m.text().includes('Failed to load resource')) errs.push('CONSOLE: ' + m.text()); });
+await p.addInitScript(() => { window.__skipEpilogue = true; }); // First Rain finale has its own test (first-rain.mjs)
 await p.goto(GAME); await p.waitForTimeout(4000);
 await p.click('#mNew'); await p.waitForTimeout(1000); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
 const W = ms => p.waitForTimeout(ms);

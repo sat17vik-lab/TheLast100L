@@ -295,6 +295,46 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .cxstack{display:flex;flex-direction:column;gap:8px;max-width:680px}.cxstack div{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}.cxstack span{color:var(--mute)}.cxstack b{font-weight:500}
 .cxbtns{display:flex;gap:8px;margin:10px 0}.cxbtns button{flex:1}
 .cxtx{display:flex;gap:10px;align-items:center}.cxtx select{flex:1;background:#0e1820;color:#fff;border:1px solid #2a4458;padding:8px;border-radius:4px}.cxtx input{flex:1}
+/* ---- The First Rain finale ---- */
+#rainUI{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);width:min(980px,94vw);z-index:30;background:rgba(8,18,30,.82);border:1px solid #3d6f96;border-radius:14px;padding:14px 16px;color:#e6f3ff;backdrop-filter:blur(6px);box-shadow:0 10px 40px #0008;font-family:Inter,system-ui,sans-serif}
+#rainUI .rh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#rainUI .rh b.rtt{font:700 22px Oswald,sans-serif;letter-spacing:.12em;color:#7fd0ff;display:block}
+#rainUI .rh span{font-size:13px;opacity:.85}#rainUI .rh span b{color:#7fd0ff}
+#rainUI .rt{font:700 40px Oswald,sans-serif;color:#fff;min-width:70px;text-align:right}
+#rainUI .rtot{position:relative;height:12px;background:#132636;border-radius:7px;margin:10px 0 4px;overflow:hidden}
+#rainUI .rtot i{display:block;height:100%;width:0;background:#45c6ff;transition:background .3s}
+#rainUI .rtot em{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff}
+#rainUI .rtl{display:flex;justify-content:space-between;font-size:12px;opacity:.85}
+#rainUI .rg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+#rainUI .rc{all:unset;cursor:pointer;background:#0f2232;border:2px solid #284a63;border-radius:10px;padding:9px 10px;transition:.2s}
+#rainUI .rc:hover{border-color:#4f8db8}
+#rainUI .rc.on{border-color:#45c6ff;background:#123650;box-shadow:0 0 18px #45c6ff55}
+#rainUI .rc.full{border-color:#5fe08a;background:#123a26}
+#rainUI .rn{font:600 15px Oswald,sans-serif;letter-spacing:.05em;margin-bottom:6px}
+#rainUI .rn kbd{display:inline-block;background:#e6f3ff;color:#0b1a26;border-radius:4px;padding:0 6px;margin-right:6px;font:700 12px Inter,sans-serif}
+#rainUI .ri{display:flex;align-items:center;gap:6px;font-size:11px;margin:3px 0;opacity:.9}
+#rainUI .ri span{width:58px}
+#rainUI .ri b{flex:1;height:7px;background:#08141d;border-radius:4px;overflow:hidden}
+#rainUI .ri b i{display:block;height:100%;width:0;background:#8ab4d6}
+#rainUI .ri b i.f{background:#45c6ff}
+#rainUI .rc.full .ri b i.f{background:#5fe08a}
+#rainUI .rv{font:700 11px Inter,sans-serif;letter-spacing:.08em;margin-top:6px;color:#9fb8cc}
+#rainUI .rc.on .rv{color:#7fd0ff}#rainUI .rc.full .rv{color:#5fe08a}
+#rainUI .raq{margin-top:10px;font-size:13px;color:#bfe6ff}
+#rainUI .raq b{color:#45c6ff}
+#rainUI .rres{text-align:center;padding:10px}
+#rainUI .rres b{display:block;font:700 26px Oswald,sans-serif;letter-spacing:.12em;color:#7fd0ff}
+#rainUI .rres span{display:block;font-size:16px;margin:6px 0}
+#rainUI .rres em{font-style:normal;opacity:.85}
+#yearCard{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity 1.4s;pointer-events:none}
+#yearCard b{font:700 120px Oswald,sans-serif;letter-spacing:.1em;color:#9fe6a8;text-shadow:0 0 40px #4f84}
+#yearCard span{font-size:24px;letter-spacing:.1em;opacity:.9}
+#yearCard.out{opacity:0}
+#saveMsg{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(4,14,24,.9);opacity:0;transition:opacity 1.2s;text-align:center;padding:5vw}
+#saveMsg.in{opacity:1}
+#saveMsg b{display:block;font:700 clamp(30px,4.4vw,58px) Oswald,sans-serif;letter-spacing:.04em;color:#fff;line-height:1.15}
+#saveMsg span{display:block;font:700 clamp(28px,4vw,52px) Oswald,sans-serif;color:#45c6ff;margin-top:14px}
+#saveMsg em{display:block;font-style:normal;font-size:clamp(15px,1.6vw,20px);opacity:.8;margin-top:22px}
 </style>
 </head>
 <body>

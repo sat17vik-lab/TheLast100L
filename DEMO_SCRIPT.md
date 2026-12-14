@@ -14,7 +14,8 @@
 | 1:10 | Confirm the allocation, press **5** for 16x speed, then walk to the AQUA desk and ask for advice | "AQUA's language model runs on the Intel GPU with OpenVINO GenAI." |
 | 1:35 | Answer a dilemma when it appears (or show the decision log) | "Every choice changes trust, stability and the ending. You cannot save everyone." |
 | 1:55 | Open the **Classified Investigation** terminal and its connection board | "There is also a hidden conspiracy: someone knew where the other water was. Evidence, connections and a secret reservoir lead to three extra endings." |
-| 2:25 | Show the report or ending screen, or a screenshot of ending I | "Nine possible endings. The point is real: during water scarcity, triage and transparency decide who survives." |
+| 2:25 | Show **The First Rain**: open valves to catch the storm, then the rebuild and the 2052 green city | "At hour 72 the rain finally comes. Catch it, and the city learns: rainwater harvesting, recharge pits, storage. Ten years later it has water. The last 100 litres must never come." |
+| 2:40 | Show the report or ending screen, or a screenshot of ending I | "Nine possible endings. The point is real: during water scarcity, triage and transparency decide who survives." |
 | 2:45 | Show `WINDOWS_BUILD_AND_TEST_REPORT.txt` | "Built and tested on this Intel Windows laptop: a full 72-hour playthrough, the conspiracy paths and every ending, all automated." |
 
 **If something fails:** if the Intel panel says "offline", close the browser tab and run `START_LAST100.bat` again. The game still plays without it, using rule-based AQUA.

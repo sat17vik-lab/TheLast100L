@@ -18,6 +18,7 @@ import { IntelAI } from './intel.js';
 import { aquaWarnings, citySceneSVG } from './citypanel.js';
 import { installCx } from './cxgame.js';
 import { installCxUI } from './cxui.js';
+import { installEpilogue, SAVE_MESSAGE } from './epilogue.js';
 import { WATER, SECTORS, SECTOR_KEYS, NPCS, CROWD_OUTFITS, EVENTS, FINAL, DILEMMAS } from './config.js';
 
 const $ = id => document.getElementById(id);
@@ -536,6 +537,9 @@ class Game {
   async endingSequence(ev) {
     this.state = 'ending'; this.pendingEnd = null; store.del(SAVE_KEY);
     this.player.enabled = false; this.player.releaseLock();
+    // The First Rain finale: playable rain catch, the city rebuilds, 2052, the message
+    try { ev.rain = await this.epilogue(); } catch (err) { console.error(err); document.body.classList.remove('cine'); this.cine = false; }
+    this.state = 'ending';
     // Scene 6 — report
     this.camera.position.set(-40, 60, 140); this.camera.lookAt(0, 10, 0);
     await new Promise(res => this.ui.report(ev, res));
@@ -807,6 +811,7 @@ class Game {
     this.world.smokeRate = Math.max(0, s.sec.industry.prod / 100);
     this.world.update(this.t, dt, this.cine || this.state !== 'play' ? this.camera.position : this.player.pos);
     this.updateNPCs(dt);
+    if (this.epi) this.epiFrame(dt);
     if (this.state === 'play') this.cxUpdate(dt);
     this.intT = (this.intT || 0) - dt; if (this.intT < 0) { this.intT = 0.5; this.drawIntel(); }
     if (this.state === 'play' && !s.started && !this.cine && !this.ui.modalOpen) { this.preWarnT = (this.preWarnT ?? 8) - dt; if (this.preWarnT < 0) { this.preWarnT = 30; this.aquaWarn(1, true); } }
@@ -821,7 +826,7 @@ class Game {
   }
 }
 
-installCxUI(UI); installCx(Game);
+installCxUI(UI); installCx(Game); installEpilogue(Game);
 const F_ORIGIN_Z = 0;
 window.addEventListener('DOMContentLoaded', () => {
   try { window.game = new Game(); }

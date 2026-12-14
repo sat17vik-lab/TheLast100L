@@ -2,6 +2,7 @@
 // UI layer — reads simulation state, never owns gameplay logic.
 // ============================================================================
 import { SECTORS, SECTOR_KEYS, TRUST_GROUPS, NPCS, EVENTS, WATER, FINAL_MESSAGE } from './config.js';
+import { SAVE_MESSAGE } from './epilogue.js';
 import { statusOf, bandOf } from './sim.js';
 import { portrait, advisorPortrait } from './portrait.js';
 import { cityPanel, aquaWarnings } from './citypanel.js';
@@ -324,7 +325,8 @@ export class UI {
     $('endIn').innerHTML = `<div class="lab">ENDING ${ev.ending}</div><h1 style="color:${i.color}">${i.title}</h1><p>${i.text}</p>
       ${quotes.map(q => `<div class="q">“${q.text}” — ${q.who}</div>`).join('')}
       <div style="font-size:13px;color:#cfc;margin-top:10px;opacity:.9">City stability ${pct(ev.city)} · Trust ${Math.round(ev.trust)} · Leadership ${ev.leadership}/100</div>
-      <div class="msg" id="endMsg">${FINAL_MESSAGE}</div>
+      ${ev.rain ? `<div style="font-size:13px;color:#9fd8ff;margin-top:4px;opacity:.9">The First Rain: ${ev.rain.caught.toFixed(1)} L caught · the city rebuilt with rainwater harvesting</div>` : ''}
+      <div class="msg" id="endMsg">${FINAL_MESSAGE}<br><b style="color:#9fd8ff">${SAVE_MESSAGE}</b></div>
       <div class="btns" id="endBtns"><button class="btn primary" id="bAgain">Play again</button><button class="btn" id="bRep">View report</button></div>`;
     e.classList.add('show');
     setTimeout(() => $('endMsg').style.opacity = 1, 6000);

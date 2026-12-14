@@ -4,6 +4,7 @@ const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
 const errs = [];
 p.on('console', m => { if (m.type() === 'error') errs.push(m.type() + ': ' + m.text()); });
 p.on('pageerror', e => errs.push('PAGEERROR: ' + e.message + e.stack));
+await p.addInitScript(() => { window.__skipEpilogue = true; }); // First Rain finale has its own test (first-rain.mjs)
 await p.goto(GAME);
 await p.waitForTimeout(4000);
 await p.click('#mNew'); await p.waitForTimeout(500); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
