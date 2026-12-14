@@ -163,7 +163,14 @@ const skipCine = async () => { for (let i = 0; i < 40 && await p.evaluate(() => 
 await p.goto(URL); await p.waitForTimeout(5000);
 await p.evaluate(() => { try { localStorage.clear(); } catch (e) {} if (game.settings.quality !== 'high' && !window.__lowq) { game.settings.quality = 'high'; localStorage.setItem('last100_settings_v1', JSON.stringify(game.settings)); location.reload(); } });
 await p.waitForTimeout(6000);
-await p.bringToFront(); await beginCapture(); await p.waitForTimeout(1500);
+await p.bringToFront();
+// opening title card (shown before capture starts so the video opens on it)
+await p.evaluate(() => { const d = document.createElement('div'); d.id = 'demoTitle'; d.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#0d2233 0%,#04090f 75%);color:#fff;text-align:center;transition:opacity 1.2s;font-family:Oswald,Arial,sans-serif';
+  d.innerHTML = '<div style="font:700 clamp(40px,6vw,96px) Oswald,Arial,sans-serif;letter-spacing:.04em">LAST 100 LITRES</div><div style="font-weight:800;font-size:clamp(28px,3.6vw,56px);letter-spacing:.06em;margin-top:10px;color:#ffffff">Full Gameplay Demo Video</div><div style="font:500 clamp(16px,1.7vw,26px) Inter,Arial,sans-serif;margin-top:44px;color:#7fd0ff;letter-spacing:.02em">Powered by Intel OpenVINO: on-device AI on Intel Iris Xe GPU</div>';
+  document.body.appendChild(d); });
+await p.waitForTimeout(800);
+await beginCapture(); await p.waitForTimeout(5500);
+await p.evaluate(() => { const d = document.getElementById('demoTitle'); d.style.opacity = 0; setTimeout(() => d.remove(), 1300); }); await p.waitForTimeout(1500);
 log('title');
 await cap('LAST 100 LITRES — a water-crisis strategy game, running on an Intel AI PC'); await wait(4500);
 await hclick('#mDev'); await cap('Developers: Satvik P · Sanjay S · Rajath Kiran Gowda · Nandu Krishna Ks'); await wait(4500);
