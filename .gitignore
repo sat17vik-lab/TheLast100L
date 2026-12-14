@@ -1,0 +1,6 @@
+node_modules/
+dist/
+intel/.venv/
+intel/models/
+test-shots/
+test-log-*.txt

@@ -1,0 +1,82 @@
+LAST 100 LITRES - Windows build & test report
+Date/time: 2026-12-13 18:07 IST (+05:30)
+
+CPU:   13th Gen Intel(R) Core(TM) i7-13700H
+OS:    Windows 11 Home Single Language 10.0.26300
+Node:  v25.2.1 (npm 11.6.2) - already installed, no winget install needed
+
+BUILD
+- Extracted last100-source.zip -> source\
+- npm install: OK
+- node build.mjs: OK ("built 848 KB"), dist\index.html = 868,823 bytes
+- Copied dist\index.html over last-100-litres.html (868,823 bytes; same size as the previous copy)
+
+TESTS (Microsoft Edge headless via playwright-core; Edge worked, no Chrome fallback needed)
+1. tests\full-72h.mjs                -> PASS. Exit 0, 0 PAGEERROR lines.
+   Final lines: "prompt: E Talk to Dr. Arjun Menon" / "hour 66.07" / ending "D".
+   Only other output: 23 expected ERR_CONNECTION_REFUSED console lines (no AI server running).
+2. tests\conspiracy-path.mjs expose  -> FAIL (reproduced 2 of 2 runs). Exit 1, 0 PAGEERROR lines, no console errors.
+   Gameplay itself all worked: evidence 14/16, progress 93%, factory exposed, Site R-7 found,
+   "save/load equal: true", "ENDING D A CITY DIVIDED".
+   Failure: the final step page.click('#bEnd') ("See how the city remembers you") timed out after 30 s.
+   Root cause found: when the final 72-hour report opens on this path, the game canvas (#c) is still holding
+   POINTER LOCK, so every mouse click goes to the canvas, not the button (Playwright reports
+   "div.two subtree intercepts pointer events"). The button is visible and on top; clicking it from
+   JavaScript works and shows the ending screen "ENDING D / A CITY DIVIDED" with no errors.
+   A real player would hit the same thing (they'd have to press Esc to get the cursor back).
+   Suggested fix: call document.exitPointerLock() when a modal/report opens (e.g. in ui.open / ui.report).
+   Not changed - game code left as-is.
+3. tests\endings-ghi.mjs             -> PASS. Exit 0, 0 PAGEERROR lines.
+   G -> THE PRICE OF POWER, H -> THE SILENT COMMANDER, I -> THE TRUTH WILL PREVAIL, "no errors".
+
+Logs: source\test-log-full-72h.txt, source\test-log-expose.txt (+ test-log-expose-rerun.txt),
+      source\test-log-endings.txt. Screenshots: source\test-shots\
+
+OPENVINO / AI SERVER (first run, superseded below)
+- Skipped at first: there was no .venv and no openvino installed.
+
+=====================================================================
+UPDATE 2026-12-13 ~18:25 IST
+=====================================================================
+POINTER-LOCK FIX
+- source\src\main.js, endingSequence(): after
+    this.state = 'ending'; this.pendingEnd = null; store.del(SAVE_KEY);
+  added
+    this.player.enabled = false; this.player.releaseLock();
+- Rebuilt: dist\index.html = 868,872 bytes, copied over Desktop\Last100Litres\last-100-litres.html.
+  The old copy is backed up in Desktop\Last100Litres\backup-2026-12-13\.
+- Desktop\last-100-litres.html (outside this folder) was NOT updated yet - waiting for the owner's OK.
+- conspiracy-path.mjs expose RERUN -> PASS. Exit 0, 0 PAGEERROR lines.
+  Final lines: "ENDING D A CITY DIVIDED ..." / "ending screen: ENDING D / A CITY DIVIDED" / "no errors".
+
+OPENVINO SETUP
+- .venv created with Python 3.11.9 (py -3.11; 3.14 was not used). Installed openvino 2026.5.1,
+  openvino-genai 2026.5.1.0, huggingface_hub 2.7.0, numpy 2.4.6. .venv left in place.
+- aqua_server.py first crashed: forecast_weights.json was missing next to it. Copied it from
+  source\intel\forecast_weights.json into Desktop\Last100Litres (keep it there for START_LAST100.bat).
+- Devices: [('CPU', '13th Gen Intel(R) Core(TM) i7-13700H'), ('GPU', 'Intel(R) Iris(R) Xe Graphics (iGPU)')]
+
+AQUA SERVER OUTPUT ([AQUA] lines)
+  [AQUA] plan optimiser compiled on CPU
+  [AQUA] plan optimiser compiled on GPU
+  [AQUA] optimiser on GPU: 0.97 ms for 4096 plans (4,228,783 plans/s)
+  [AQUA] optimiser on CPU: 1.97 ms for 4096 plans (2,082,676 plans/s)
+  [AQUA] OpenVINO 2026.5.1-23908-ab249a03430-releases/2026/5.1 | devices: ['CPU', 'GPU']
+  [AQUA] forecaster compiled on GPU (Intel(R) Iris(R) Xe Graphics (iGPU))
+  [AQUA] game running at http://127.0.0.1:8765/  (Ctrl+C to stop)
+  [AQUA] downloading OpenVINO/Qwen2.5-1.5B-Instruct-int4-ov (one time)...
+  [AQUA] LLM Qwen2.5-1.5B-Instruct-int4-ov ready on GPU
+  (One file read timed out during the download but was retried; the model is complete, 893 MB in models\.)
+
+/status
+- bench: GPU (Iris Xe) 0.969 ms, 4,228,783 plans/s | CPU (i7-13700H) 1.967 ms, 2,082,676 plans/s
+  -> the GPU is ~2.0x faster than the CPU
+- opt_device: GPU
+- llm: ready, Qwen2.5-1.5B-Instruct-int4-ov on GPU, 16.2 tokens/s, 5.85 s for the advise call
+
+/advise test ("Hour 10 of 72. Hospital: stability 35%, supply 50% of demand.")
+  "1) The most urgent sector is the hospital, with a stability of 35% and only 50% of its demand met.
+   2) In the next 12 hours, the hospital's critical situation is likely to worsen, potentially leading
+   to a surge in patient numbers. 3) To address this, reallocate resources from other sectors to
+   prioritize the hospital's needs, focusing on"   (cut off at the token limit)
+- Server stopped afterwards. Log: Desktop\Last100Litres\aqua-server-log.txt
