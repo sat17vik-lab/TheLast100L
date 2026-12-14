@@ -1,16 +1,37 @@
 // Records the judging demo video of LAST 100 LITRES on this PC (Edge, headed, real GPU).
 // Prereq: the Intel AI server is running (START_LAST100.bat) at http://127.0.0.1:8765
-// Usage: node tests/record-demo.mjs            -> video in demo-video/  (.webm)
+// Usage: node tests/record-demo.mjs            -> video in demo-video/  (.webm, Playwright recorder, low quality)
+//        set FFMPEG=C:\path\ffmpeg.exe & node tests/record-demo.mjs
+//            -> full-screen Edge, screen captured by ffmpeg at 1080p60 into demo-video/last100-demo-1080p60.mp4
+//               (Intel Quick Sync h264_qsv encoder, falls back to x264)
 //        NOVIDEO=1 URL=file:///... node tests/record-demo.mjs   (dry run)
 import { chromium } from 'playwright-core';
 import { mkdirSync, readdirSync, renameSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+const FF = process.env.FFMPEG;
 const URL = process.env.URL || 'http://127.0.0.1:8765/';
 const W_ = +(process.env.VW || 1600), H_ = +(process.env.VH || 900);
 mkdirSync('demo-video', { recursive: true });
-const opts = { channel: process.env.BROWSER || 'msedge', headless: !!process.env.HEADLESS, args: [`--window-size=${W_},${H_ + 120}`, '--autoplay-policy=no-user-gesture-required'] };
+const opts = { channel: process.env.BROWSER || 'msedge', headless: !!process.env.HEADLESS, args: FF ? ['--start-fullscreen', '--kiosk', '--autoplay-policy=no-user-gesture-required', '--disable-infobars', '--no-first-run'] : [`--window-size=${W_},${H_ + 120}`, '--autoplay-policy=no-user-gesture-required'], ...(FF ? { ignoreDefaultArgs: ['--enable-automation'] } : {}) };
 if (process.env.EXE) { delete opts.channel; opts.executablePath = process.env.EXE; opts.args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader'); }
 const b = await chromium.launch(opts);
-const ctx = await b.newContext({ viewport: { width: W_, height: H_ }, ...(process.env.NOVIDEO ? {} : { recordVideo: { dir: 'demo-video', size: { width: W_, height: H_ } } }) });
+const ctx = await b.newContext(FF ? { viewport: null } : { viewport: { width: W_, height: H_ }, ...(process.env.NOVIDEO ? {} : { recordVideo: { dir: 'demo-video', size: { width: W_, height: H_ } } }) });
+// ---- high-quality screen capture (ffmpeg gdigrab -> 1920x1080 60 fps H.264)
+const OUT = 'demo-video/last100-demo-1080p60.mp4';
+let ffp = null;
+function startCapture(enc) {
+  const v = enc === 'qsv' ? ['-c:v', 'h264_qsv', '-preset', 'medium', '-global_quality', '18', '-look_ahead', '0'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-tune', 'film'];
+  const args = ['-y', '-hide_banner', '-loglevel', 'warning', '-f', 'gdigrab', '-framerate', '60', '-draw_mouse', '0', '-i', 'desktop',
+    '-vf', 'scale=1920:1080:flags=lanczos' + (enc === 'qsv' ? ',format=nv12' : ',format=yuv420p'), ...v, '-r', '60', '-movflags', '+faststart', OUT];
+  const pr = spawn(FF, args, { stdio: ['pipe', 'inherit', 'inherit'] }); pr.enc = enc; return pr;
+}
+async function beginCapture() {
+  if (!FF) return;
+  ffp = startCapture('qsv'); let died = false; ffp.on('exit', () => { died = true; }); await new Promise(r => setTimeout(r, 3500));
+  if (died) { console.log('Quick Sync encoder unavailable, using x264'); ffp = startCapture('x264'); await new Promise(r => setTimeout(r, 2000)); }
+  console.log('capturing with', ffp.enc, '->', OUT);
+}
+async function endCapture() { if (!ffp) return; const done = new Promise(r => ffp.on('exit', r)); ffp.stdin.write('q'); await Promise.race([done, new Promise(r => setTimeout(r, 20000))]); console.log('video:', OUT); }
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -142,6 +163,7 @@ const skipCine = async () => { for (let i = 0; i < 40 && await p.evaluate(() => 
 await p.goto(URL); await p.waitForTimeout(5000);
 await p.evaluate(() => { try { localStorage.clear(); } catch (e) {} if (game.settings.quality !== 'high' && !window.__lowq) { game.settings.quality = 'high'; localStorage.setItem('last100_settings_v1', JSON.stringify(game.settings)); location.reload(); } });
 await p.waitForTimeout(6000);
+await p.bringToFront(); await beginCapture(); await p.waitForTimeout(1500);
 log('title');
 await cap('LAST 100 LITRES — a water-crisis strategy game, running on an Intel AI PC'); await wait(4500);
 await hclick('#mDev'); await cap('Developers: Satvik P · Sanjay S · Rajath Kiran Gowda · Nandu Krishna Ks'); await wait(4500);
@@ -252,5 +274,6 @@ await wait(1000);
 log('report/ending'); await wait(36000);
 await cap('LAST 100 LITRES — Intel OpenVINO on CPU + GPU · built and tested on an Intel Windows PC'); await wait(5000);
 console.log(errs.length ? 'PAGE ERRORS:\n' + errs.join('\n') : 'no page errors');
-const vid = p.video(); await ctx.close(); await b.close();
+await endCapture();
+const vid = FF ? null : p.video(); await ctx.close(); await b.close();
 if (vid) { const f = await vid.path(); const out = 'demo-video/last100-demo.webm'; try { renameSync(f, out); } catch (e) { } console.log('video:', out); }

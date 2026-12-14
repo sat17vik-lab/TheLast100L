@@ -156,6 +156,9 @@ export function buildFacility(w) {
   w.facDoorCollider = { minX: O.x - 3, maxX: O.x + 3, minZ: O.z - 23, maxZ: O.z - 21.6 }; w.colliders.push(w.facDoorCollider);
   light('#ffb060', 9, 14, 0, 2.8, 12); light('#ffb060', 9, 14, 0, 2.8, -4);
   light('#6fd0ff', 4, 4, 1.3, 1.2, 2);
+  // extra work lights along the tunnel + a soft fill so the underground scenes read clearly
+  for (const z of [18, 5, -9, -18]) light('#ffd09a', 11, 16, 0, 3.0, z);
+  { const fill = new THREE.HemisphereLight('#c9d8e6', '#3a3530', 0); fill.userData.base = 0.9; g.add(fill); w.facLights.push(fill); }
 
   // ---- Site R-7 reservoir hall (z from -22 to -58)
   const HW = 36, HD = 36, HH = 11, hz = -22 - HD / 2;
