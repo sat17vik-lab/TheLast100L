@@ -33,6 +33,7 @@
 | **Measured on Intel** | Core i7-13700H + Iris Xe: **optimiser 0.97 ms on GPU** (2.0× faster than CPU), **LLM 16.2 tokens/s on GPU**, forecaster under 3 ms |
 | **Offline** | No cloud, no API keys. Every model runs on the player's own Intel AI PC |
 | **Built and tested on Intel Windows** | Built from source and passed automated end-to-end tests on an Intel Core i7 Windows 11 laptop ([report](WINDOWS_BUILD_AND_TEST_REPORT.txt)) |
+| **Social theme** | Corruption makes the crisis worse: a buried 2041 warning, a secret reservoir and an illegal pipeline feeding a private enclave and a bottling factory. The player can expose it |
 | **Content** | 72-hour simulation · 11 named NPCs · 5 moral dilemmas · a hidden conspiracy with 16 pieces of evidence · a playable rain finale · **9 endings** |
 
 ---
@@ -141,9 +142,7 @@ You can also open `intel/last-100-litres.html` on its own, or [play online](http
 - **11 named NPCs**, including Dr. Arjun Menon at the hospital, each with their own needs and trust.
 - **5 moral dilemmas** and the **Final 5 Litres** cinematic, where the sealed water decides who you save.
 - A command centre with working stations: **AQUA**, **Classified Investigation**, **Communications**, **Time Control** (1×–16× speed) and **Emergency Operations**.
-
-### The Hidden Water Conspiracy (optional)
-Someone knew where the other water was. Find **16 pieces of evidence in 6 categories**, earn the trust of **6 conspiracy NPCs** who each remember what you did, follow a secret pipeline to a factory, and find hidden **Reservoir R-7**. Then choose: **expose it, exploit it or hide it.**
+- **An optional corruption investigation** runs alongside the crisis (see *Corruption: The Hidden Water Conspiracy* below).
 
 ### The First Rain (hour 72)
 The storm breaks. You have one minute to open the right district valves (keys 1–4, two at a time) where AQUA says the rain is heaviest. The city then builds rooftop rainwater harvesting, recharge pits and storage tanks and fixes its leaks. The game ends in **2052**, in a green city, with one message:
@@ -158,11 +157,39 @@ The storm breaks. You have one minute to open the right district valves (keys 1�
 
 ---
 
+## 🕵️ Corruption: The Hidden Water Conspiracy
+
+**The crisis is not only a drought. It is made worse by people in power.** While the city is told the network is dry, clean water is still flowing, just not to the people who need it.
+
+**What the player uncovers:**
+- **The warning that was buried.** In March 2041 the Hydrology Department predicted the reservoirs would run dry by mid-2042 and recommended an immediate public warning. **Director Adrian Voss** of the Water Directorate withheld it: *"Recommend silence until the monsoon. Priority consumers to be maintained."*
+- **The secret reserve.** **Site R-7**, a sealed underground reservoir beneath the industrial district, still holds about 30 litres. Its existence was kept from the public and from the Commander.
+- **The illegal pipeline.** Unmarked main **M-7** carries R-7's water to **Riverview Enclave**, a private gated estate, and to **Reed Bottling Works**, which keeps bottling at full capacity during a declared emergency. Its meter is logged as "decommissioned in 2041" but is still turning.
+- **The cover-up.** Transfer order **DWI/41/77**, signed by Voss, exempts the transfers from public reporting. The factory's ledger books the water to a "Special Account", and an intercepted call has Voss telling factory manager **Marcus Reed** to *"clean up your ledgers. Tonight."* The R-7 register shows 41 units already released to the enclave and the factory, every page countersigned by the Director.
+- **A bribe offered to you.** In a separate dilemma, a deputy secretary asks you to quietly divert 8 litres to his gated complex in exchange for political backing. Accept, and a corruption scandal can break later. Expose him, and the government retaliates.
+
+**How the investigation plays:**
+- Collect **16 pieces of evidence in 6 categories** (physical, infrastructure, documents, digital, testimony and usage records) in an evidence journal, read classified files, and link them on a **connection board** to reach 5 discoveries.
+- Win over or confront **6 conspiracy characters**, each with their own trust and memory: pipeline worker Daniel Brooks, Marcus Reed, Director Voss, site engineer Elena Thomas, Chief Inspector Nolan and investigative journalist Sarah Miller.
+- Walk the M-7 maintenance tunnel, get through the R-7 blast door, purify the contaminated water and repair the failing pump.
+- Then decide what to do with the truth:
+
+| Choice | Ending | What it means |
+|---|---|---|
+| **Expose** the conspiracy | **I · The Truth Will Prevail** | The Directorate falls, the enclave's pipes are cut, and R-7's last litres go to the people |
+| **Exploit** it for power | **G · The Price of Power** | You survive with a seat at the table that caused the crisis |
+| **Hide** it | **H · The Silent Commander** | The city survives believing it was nature's doing. Only you know the cost |
+
+**Why it matters:** water crises are rarely only about rainfall. Hoarding, illegal connections, false records and withheld warnings decide who goes thirsty. The game lets players see that **transparency and accountability are part of water security**, and that the most powerful tool against scarcity can be the truth.
+
+---
+
 ## 🌍 Why this fits "Rebuild India: Intelligent Cities"
 
 - **Intelligent infrastructure:** the player runs a city water network, and AI forecasting warns them *before* a district fails instead of after.
 - **AI that assists, not replaces:** AQUA's forecasts, plan optimisation and spoken briefings support the human Commander, who keeps every decision.
 - **Edge AI for public services:** all AI runs locally on an Intel AI PC with no cloud dependency. That matters when networks fail during a crisis, and it keeps city data private.
+- **Accountable governance:** the conspiracy shows how hidden reserves, illegal connections and falsified records make a water crisis deadlier, and lets the player expose them.
 - **A message that lasts:** the First Rain finale shows the fix (rainwater harvesting, recharge pits, leak repair) and ends with a call to save water today.
 
 ---
