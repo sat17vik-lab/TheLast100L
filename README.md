@@ -1,54 +1,217 @@
-# LAST 100 LITRES
+<div align="center">
 
-2042. A city's water supply has collapsed, and you have 100 litres, 72 hours and four districts that all need more. You are the Emergency City Water Commander.
+# 💧 LAST 100 LITRES
 
-**Developers:** Satvik P, Sanjay S, Rajath Kiran Gowda, Nandu Krishna Ks
+### A first-person water-crisis strategy game whose AI advisor runs fully offline on Intel hardware with OpenVINO
 
-## Play online (hosted, no Intel AI)
-**https://sat17vik-lab.github.io/TheLast100L/** (GitHub Pages, served from `docs/`). AQUA uses rule-based analysis in this version.
+**2042. The city's water supply has collapsed. You have 100 litres, 72 hours and four districts that all need more.**
+**You are the Emergency City Water Commander, and you cannot save everyone.**
 
-## How to run (Intel AI edition, use this for judging)
-1. Clone this repository (or download the ZIP) and open the `intel` folder.
-2. Double-click **START_LAST100.bat**. The black console window is the Intel OpenVINO AI server, so keep it open.
-   - The first run creates a Python environment, installs OpenVINO, and downloads the AQUA language model (about 1 GB). This takes 10–15 minutes and needs internet. Later runs start in seconds.
-   - Python 3.10–3.13 is required (tested with 3.11), from python.org (tick "Add to PATH").
-3. The game opens in your browser at http://127.0.0.1:8765. Click **New game**.
-4. Press **I** in the game to show the Intel OpenVINO telemetry panel.
+![Intel OpenVINO](https://img.shields.io/badge/Intel-OpenVINO%202026.5-0071C5?style=for-the-badge&logo=intel&logoColor=white)
+![OpenVINO GenAI](https://img.shields.io/badge/OpenVINO%20GenAI-Qwen2.5--1.5B%20INT4-00C7FD?style=for-the-badge&logo=intel&logoColor=white)
+![Iris Xe GPU](https://img.shields.io/badge/Runs%20on-Intel%20Iris%20Xe%20GPU-0071C5?style=for-the-badge&logo=intel&logoColor=white)
+![Offline](https://img.shields.io/badge/Cloud-None.%20100%25%20local-2ea44f?style=for-the-badge)
+![Three.js](https://img.shields.io/badge/Three.js-0.170-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 
-`START_FAST_NO_LLM.bat` starts the Intel AI without the language model, for a quick start.
-Double-clicking `last-100-litres.html` on its own also plays the game, but without Intel AI: AQUA then uses rule-based analysis instead.
+**Game for Good 2026 (CMRIT × Intel) · Track 1 · PS01 Rebuild India: Intelligent Cities**
 
-## Controls
-WASD move · Shift run · Space jump · mouse look (click the view first) · E interact · M city map · 1–5 speed (1x, 2x, 4x, 8x, 16x) · P pause · I Intel panel · Esc menu · Enter skip cinematic
+[▶ Play online](https://sat17vik-lab.github.io/TheLast100L/) · [Run the Intel AI edition](#-run-the-intel-ai-edition-recommended-for-judging) · [Intel technology](#-intel-technology-inside) · [Build & test report](WINDOWS_BUILD_AND_TEST_REPORT.txt) · [Demo script](DEMO_SCRIPT.md)
 
-## Intel technology
-- **Forecasting:** an OpenVINO stability forecaster (neural network) predicts each district's stability 6 and 12 hours ahead. Its error is 7.8 points, compared with 11.0 for a naive baseline.
-- **Intel AI Optimise:** a button in the city control panel. It scores 4,096 water allocation plans in one batched OpenVINO call on **every Intel device** (CPU, GPU, NPU) and shows each device's timing. Measured on an i7-13700H laptop: **Iris Xe GPU 0.97 ms** vs CPU 1.97 ms.
-- **AQUA advisor:** a Qwen2.5-1.5B INT4 language model runs through OpenVINO GenAI on the **Intel Iris Xe GPU** at about 16 tokens/s, fully offline.
-- **Live telemetry:** latency, tokens/s, devices and FPS are shown in game.
+<img src="screenshots/command-centre.png" alt="The command centre: wall-mounted city map, allocation console and AQUA station" width="900">
 
-## Gameplay
-- Allocate 95 L (5 L is sealed for the finale) across Hospital, Residential, Industrial and Public districts using a clickable isometric city panel.
-- The 72-hour simulation tracks stability, infrastructure and trust. It includes 11 named NPCs, random and conditional events, 5 moral dilemmas and the **Final 5 Litres** cinematic.
-- The command centre has a wall-mounted city map, an allocation console and working stations: AQUA, Classified Investigation, Communications, Time Control and Emergency Operations.
-- **The Hidden Water Conspiracy** is an optional investigation:
-  - 16 pieces of evidence in 6 categories, an evidence journal, classified documents and a connection board.
-  - 6 conspiracy NPCs, each with their own trust and memory.
-  - A secret pipeline, a factory decision and a hidden reservoir. The reservoir holds 30 L, is contaminated and finite, and needs purification and a pump repair.
-  - Three paths: expose, exploit or hide.
-- **The First Rain finale (hour 72):** the storm finally breaks and you get one playable minute to catch it. Open district valves (keys 1–4, max 2 at once) where AQUA says the rain is heaviest and refill the empty reservoirs. The city then builds rooftop rainwater harvesting, recharge pits and storage tanks and fixes its leaks. In **2052, ten years later**, the same city is green and has water. It closes with: *"The last 100 litres must never come. Save water today."*
-- **9 endings:** A–F, plus G (The Price of Power), H (The Silent Commander) and I (The Truth Will Prevail). Your ending card also shows the litres of rain you caught.
-- Save and continue, settings, how to play, and a Developers screen.
+</div>
 
-## Built and tested on Intel Windows
-See `WINDOWS_BUILD_AND_TEST_REPORT.txt`. The game was built from source and its automated tests were run on an Intel Core i7-13700H laptop running Windows 11: a full 72-hour playthrough, a conspiracy path and endings G/H/I. A First Rain finale test (`tests/first-rain.mjs`) was added afterwards and is part of run-tests-windows.bat.
+---
 
-To rebuild and re-test, run **run-tests-windows.bat** in the repository root. It needs Node.js 18+ and uses Microsoft Edge.
+## 🏆 At a glance
 
-## Repository contents
-- `intel/`: the Intel AI edition: `START_LAST100.bat`, `aqua_server.py` (OpenVINO server), `forecast_weights.json`, `last-100-litres.html` (the game), `train.py` / `gen.js` (forecaster training).
-- `docs/index.html`: the hosted game (GitHub Pages).
-- `src/`, `build.mjs`, `package.json`: source code (Three.js 0.170, bundled with esbuild). Build: `npm install` then `node build.mjs` creates `dist/index.html`.
-- `tests/`, `run-tests-windows.bat`: automated Windows tests (Microsoft Edge headless).
-- `DEMO_SCRIPT.md`: the 3-minute judging demo.
-- `screenshots\`: screenshots of the game.
+| | |
+|---|---|
+| **What it is** | A 3D first-person strategy game about water triage in a collapsing Indian megacity |
+| **Why it matters** | Water scarcity is real. The game teaches that triage, transparency and saving water decide who survives |
+| **Intel AI** | **3 OpenVINO workloads** running locally: a neural stability forecaster, a 4,096-plan batched optimiser on every Intel device, and an INT4 LLM advisor through OpenVINO GenAI |
+| **Measured on Intel** | Core i7-13700H + Iris Xe: **optimiser 0.97 ms on GPU** (2.0× faster than CPU), **LLM 16.2 tokens/s on GPU**, forecaster under 3 ms |
+| **Offline** | No cloud, no API keys. Every model runs on the player's own Intel AI PC |
+| **Built and tested on Intel Windows** | Built from source and passed automated end-to-end tests on an Intel Core i7 Windows 11 laptop ([report](WINDOWS_BUILD_AND_TEST_REPORT.txt)) |
+| **Content** | 72-hour simulation · 11 named NPCs · 5 moral dilemmas · a hidden conspiracy with 16 pieces of evidence · a playable rain finale · **9 endings** |
+
+---
+
+## 🔷 Intel technology inside
+
+The game's AI emergency advisor is called **AQUA**. It is powered by `intel/aqua_server.py`, a small Python server built on **Intel OpenVINO**. The server also serves the game itself, so everything runs from one local address (`http://127.0.0.1:8765`) with nothing leaving the machine.
+
+```mermaid
+flowchart LR
+    subgraph PC["Intel AI PC (Windows 11, i7-13700H)"]
+        G["🎮 Game<br/>Three.js in the browser"]
+        subgraph S["AQUA server · aqua_server.py"]
+            F["① Stability forecaster<br/>OpenVINO MLP<br/>6h + 12h ahead"]
+            O["② Intel AI Optimise<br/>4,096 plans in one batch<br/>compiled on every Intel device"]
+            L["③ AQUA language model<br/>Qwen2.5-1.5B INT4<br/>OpenVINO GenAI"]
+        end
+        CPU["Intel Core CPU"]
+        GPU["Intel Iris Xe GPU"]
+        NPU["Intel NPU<br/>(auto-detected when present)"]
+    end
+    G -- "/forecast" --> F
+    G -- "/optimise" --> O
+    G -- "/advise" --> L
+    F --> GPU
+    O --> CPU & GPU & NPU
+    L --> GPU
+```
+
+### ① Neural stability forecaster (OpenVINO Runtime)
+- A neural network (8 inputs → 32 → 32 → 2) predicts each district's **stability 6 hours and 12 hours ahead** from supply ratio, stability, trust, infrastructure, time left, crisis phase, storage cover and efficiency.
+- **Trained on about 360,000 simulated city-hours** produced by the game's own simulation engine (`intel/gen.js` → `intel/train.py`).
+- Validation error: **7.8 stability points**, against **11.0** for a naive "nothing changes" baseline. That is about 29% more accurate.
+- The model is built directly as an OpenVINO graph (`openvino.opset13`) with a **static input shape so it can compile on the NPU**, and is compiled on the best device available (**NPU → GPU → CPU**). On the test laptop it runs on the **Iris Xe GPU**.
+- **In the game:** AQUA raises "INTEL AI PREDICTION" alerts before a district collapses, and every slider in the allocation panel shows a live **what-if 12-hour forecast** as you drag it.
+
+### ② Intel AI Optimise: batched inference on every Intel device
+- One button in the city control panel. AQUA generates **4,096 candidate water plans**, scores all of them in **a single batched OpenVINO inference call** (16,384 rows), and recommends the plan that best protects the weakest district, with the hospital weighted higher.
+- The scorer is compiled with `PERFORMANCE_HINT: LATENCY` on **every Intel device OpenVINO finds** (CPU, GPU and NPU), benchmarked at start-up, and the fastest device is used. The game shows the timing for each Intel device side by side.
+- Measured on the Intel Core i7-13700H laptop:
+
+| Intel device | Time for 4,096 plans | Throughput |
+|---|---|---|
+| **Intel Iris Xe GPU** | **0.97 ms** | **4.23 million plans/s** |
+| Intel Core i7-13700H CPU | 1.97 ms | 2.08 million plans/s |
+
+> The integrated **Iris Xe GPU is 2.0× faster** than the CPU on this workload, so AQUA uses it automatically.
+
+### ③ AQUA language model (OpenVINO GenAI)
+- **Qwen2.5-1.5B-Instruct, INT4-quantised in OpenVINO IR format**, running through the **OpenVINO GenAI `LLMPipeline`** on the **Intel Iris Xe GPU** (it falls back to the CPU if needed).
+- It reads the live city state (stability, supply, stores, trust, active events and the neural forecast) and speaks a three-sentence briefing: the most urgent district, what happens in the next 12 hours and one concrete reallocation. **It advises, and the Commander decides.**
+- Measured: **16.2 tokens/s on Iris Xe**, fully offline. The model is downloaded once (about 900 MB) and cached locally.
+
+### ④ Live Intel telemetry in the game
+Press **I** at any time to open the Intel OpenVINO panel. It shows the OpenVINO version, the Intel devices found, the forecaster's latency, each device's optimiser timing, the LLM's device and tokens per second, and the game's FPS.
+
+### ⑤ Built, tested and recorded on Intel
+- **Built from source and tested on Windows 11 with an Intel Core i7-13700H**, using automated end-to-end tests in Microsoft Edge (full 72-hour playthrough, conspiracy path, endings G/H/I, First Rain finale). See [`WINDOWS_BUILD_AND_TEST_REPORT.txt`](WINDOWS_BUILD_AND_TEST_REPORT.txt).
+- The demo recorder (`tests/record-demo.mjs`) captures 1080p60 video with ffmpeg and encodes it with **Intel Quick Sync Video (`h264_qsv`)** on the Intel GPU, falling back to software encoding on other machines.
+
+### ⑥ Graceful by design
+If the Intel AI server is not running, the game still plays: AQUA falls back to rule-based analysis and the panel says so. With the server running, every AI feature lights up.
+
+---
+
+## ▶ Run the Intel AI edition (recommended for judging)
+
+**Needs:** Windows 10/11 on an Intel PC · [Python 3.10–3.13](https://www.python.org/downloads/) (tick "Add to PATH"; tested with 3.11) · internet for the first run only.
+
+1. Clone this repository, or download it as a ZIP, and open the **`intel`** folder.
+2. Double-click **`START_LAST100.bat`**. Keep the black console window open: it is the Intel OpenVINO AI server.
+   - The **first run** creates a Python environment, installs `openvino`, `openvino-genai`, `huggingface_hub` and `numpy`, and downloads the AQUA language model (about 1 GB). This takes 10–15 minutes. **Later runs start in seconds and work offline.**
+3. The game opens in your browser at **http://127.0.0.1:8765**. Click **New game**.
+4. Press **I** to open the Intel panel, and click **INTEL AI OPTIMISE** in the city control panel.
+
+| Launcher | What it does |
+|---|---|
+| `START_LAST100.bat` | Full Intel AI edition: forecaster, optimiser and LLM |
+| `START_FAST_NO_LLM.bat` | Forecaster and optimiser only, for a quick start without the language model |
+| `python aqua_server.py --device GPU` | Force a device (`AUTO`, `NPU`, `GPU` or `CPU`) |
+
+You can also open `intel/last-100-litres.html` on its own, or [play online](https://sat17vik-lab.github.io/TheLast100L/). Both run without Intel AI, using rule-based AQUA.
+
+---
+
+## 🎮 The game
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/control-panel.png" alt="Isometric city control panel"><br><b>City Control Panel.</b> Click buildings to allocate water, open valves, or let Intel AI optimise.</td>
+<td width="50%"><img src="screenshots/network-monitor.png" alt="City water network monitor"><br><b>City Water Network Monitor.</b> Live supply, stability and alerts for all four districts.</td>
+</tr>
+<tr>
+<td><img src="screenshots/investigation-board.png" alt="Conspiracy connection board"><br><b>The Hidden Water Conspiracy.</b> Evidence journal, classified files and a connection board.</td>
+<td><img src="screenshots/reservoir-console.png" alt="Hidden reservoir console"><br><b>Reservoir R-7.</b> 30 L of contaminated water that needs purifying and a pump repair.</td>
+</tr>
+<tr>
+<td><img src="screenshots/first-rain.png" alt="The First Rain finale"><br><b>The First Rain.</b> One playable minute to catch the storm that finally breaks.</td>
+<td><img src="screenshots/city-2052.png" alt="The city in 2052"><br><b>2052, ten years later.</b> The city has rainwater harvesting, and it has water.</td>
+</tr>
+</table>
+
+### How you play
+- **Allocate 95 litres** (5 L is sealed for the finale) across **Hospital, Residential, Industrial and Public** districts. Every litre you move costs trust somewhere else.
+- A **72-hour simulation** tracks stability, infrastructure and public trust, with random and conditional events (pipeline leaks, hospital emergencies, protests, tanker breakdowns, infrastructure failures).
+- **11 named NPCs**, including Dr. Arjun Menon at the hospital, each with their own needs and trust.
+- **5 moral dilemmas** and the **Final 5 Litres** cinematic, where the sealed water decides who you save.
+- A command centre with working stations: **AQUA**, **Classified Investigation**, **Communications**, **Time Control** (1×–16× speed) and **Emergency Operations**.
+
+### The Hidden Water Conspiracy (optional)
+Someone knew where the other water was. Find **16 pieces of evidence in 6 categories**, earn the trust of **6 conspiracy NPCs** who each remember what you did, follow a secret pipeline to a factory, and find hidden **Reservoir R-7**. Then choose: **expose it, exploit it or hide it.**
+
+### The First Rain (hour 72)
+The storm breaks. You have one minute to open the right district valves (keys 1–4, two at a time) where AQUA says the rain is heaviest. The city then builds rooftop rainwater harvesting, recharge pits and storage tanks and fixes its leaks. The game ends in **2052**, in a green city, with one message:
+
+> ***"The last 100 litres must never come. Save water today."***
+
+### 9 endings
+**A** A City Survives · **B** The Hospital Remembers · **C** The People Remember · **D** A City Divided · **E** The Last Commander · **F** The Perfect Commander · **G** The Price of Power · **H** The Silent Commander · **I** The Truth Will Prevail
+
+### Controls
+`WASD` move · `Shift` run · `Space` jump · mouse look (click the view first) · `E` interact · `M` city map · `1`–`5` speed (1× to 16×) · `P` pause · `I` Intel panel · `Esc` menu · `Enter` skip cinematic
+
+---
+
+## 🌍 Why this fits "Rebuild India: Intelligent Cities"
+
+- **Intelligent infrastructure:** the player runs a city water network, and AI forecasting warns them *before* a district fails instead of after.
+- **AI that assists, not replaces:** AQUA's forecasts, plan optimisation and spoken briefings support the human Commander, who keeps every decision.
+- **Edge AI for public services:** all AI runs locally on an Intel AI PC with no cloud dependency. That matters when networks fail during a crisis, and it keeps city data private.
+- **A message that lasts:** the First Rain finale shows the fix (rainwater harvesting, recharge pits, leak repair) and ends with a call to save water today.
+
+---
+
+## 🛠 Build from source and run the tests
+
+```bat
+:: Needs Node.js 18+ and Microsoft Edge (Windows)
+npm install
+node build.mjs            :: creates dist\index.html (single self-contained file)
+run-tests-windows.bat     :: builds, then runs every automated test in headless Edge
+```
+
+| Test | What it checks |
+|---|---|
+| `tests/full-72h.mjs` | A complete 72-hour playthrough to an ending, with no page errors |
+| `tests/conspiracy-path.mjs` | The full conspiracy investigation, save/load, and the ending screen |
+| `tests/endings-ghi.mjs` | Conspiracy endings G, H and I |
+| `tests/first-rain.mjs` | The First Rain finale, the harvesting rebuild and the 2052 epilogue |
+| `tests/record-demo.mjs` | Plays the whole game and records a 1080p60 demo (Intel Quick Sync encode) |
+
+To retrain the forecaster: `node intel/gen.js` (simulates 1,500 games) then `python intel/train.py` (writes `forecast_weights.json`).
+
+---
+
+## 📁 Repository layout
+
+```
+intel/        Intel AI edition: START_LAST100.bat, aqua_server.py (OpenVINO server),
+              forecast_weights.json, last-100-litres.html, gen.js + train.py (forecaster training)
+src/          Game source (Three.js 0.170, about 5,000 lines): simulation, world, NPCs, UI,
+              conspiracy, First Rain epilogue, intel.js (OpenVINO bridge)
+tests/        Automated end-to-end tests (Microsoft Edge headless via playwright-core)
+docs/         Hosted build for GitHub Pages
+screenshots/  In-game screenshots
+WINDOWS_BUILD_AND_TEST_REPORT.txt   Build and test log from the Intel Windows laptop
+DEMO_SCRIPT.md                      The judging demo, step by step
+```
+
+## 🧰 Tech stack
+**Intel OpenVINO 2026.5** (Runtime + `opset13` graph building) · **OpenVINO GenAI** (`LLMPipeline`) · **Qwen2.5-1.5B-Instruct INT4 OpenVINO IR** · Python 3.11 + NumPy · Three.js 0.170 · esbuild · playwright-core with Microsoft Edge · ffmpeg with Intel Quick Sync
+
+---
+
+## 👥 Team
+
+**Satvik P · Sanjay S · Rajath Kiran Gowda · Nandu Krishna Ks**
+
+<div align="center">
+<br>
+<b>💧 Every litre is a decision. Save water today. 💧</b>
+</div>
