@@ -15,11 +15,21 @@
 
 **Game for Good 2026 (CMRIT × Intel) · Track 3 · Humanity XP: Open Innovation**
 
-[▶ Play online](https://sat17vik-lab.github.io/TheLast100L/) · [Run the Intel AI edition](#-run-the-intel-ai-edition-recommended-for-judging) · [Intel technology](#-intel-technology-inside) · [Build & test report](WINDOWS_BUILD_AND_TEST_REPORT.txt) · [Demo script](DEMO_SCRIPT.md)
+**Developers:** Satvik P, Sanjay S, Rajath Kiran Gowda S, Nandu Krishna KS
+
+[▶ Play online](https://last-100-litres.onrender.com/) · [🎬 Watch the demo](https://drive.google.com/file/d/1F0pbYcP7cpPqMSU-WgRtuM-R746vVhx8/view?usp=sharing) · [Run the Intel AI edition](#-run-the-intel-ai-edition-recommended-for-judging) · [Intel technology](#-intel-technology-inside) · [Build & test report](WINDOWS_BUILD_AND_TEST_REPORT.txt) · [Demo script](DEMO_SCRIPT.md)
 
 <img src="screenshots/command-centre.png" alt="The command centre: wall-mounted city map, allocation console and AQUA station" width="900">
 
 </div>
+
+---
+
+## 🔗 Links
+
+- **Live Game:** [Play Last 100 Litres on Render](https://last-100-litres.onrender.com/) (AQUA uses rule-based analysis in this version.)
+- **Demo gameplay:** [Watch Demo Gameplay (Google Drive)](https://drive.google.com/file/d/1F0pbYcP7cpPqMSU-WgRtuM-R746vVhx8/view?usp=sharing)
+- **Intel AI edition (use this for judging):** [run it locally](#-run-the-intel-ai-edition-recommended-for-judging) with `intel/START_LAST100.bat`
 
 ---
 
@@ -101,7 +111,7 @@ If the Intel AI server is not running, the game still plays: AQUA falls back to 
 
 ## ▶ Run the Intel AI edition (recommended for judging)
 
-**Needs:** Windows 10/11 on an Intel PC · [Python 3.10–3.13](https://www.python.org/downloads/) (tick "Add to PATH"; tested with 3.11) · internet for the first run only.
+**Needs:** Windows 10/11 on an Intel PC · [Python 3.10–3.13](https://www.python.org/downloads/) (check **"Add Python to PATH"** during installation; tested with 3.11) · internet for the first run only.
 
 1. Clone this repository, or download it as a ZIP, and open the **`intel`** folder.
 2. Double-click **`START_LAST100.bat`**. Keep the black console window open: it is the Intel OpenVINO AI server.
@@ -115,7 +125,10 @@ If the Intel AI server is not running, the game still plays: AQUA falls back to 
 | `START_FAST_NO_LLM.bat` | Forecaster and optimiser only, for a quick start without the language model |
 | `python aqua_server.py --device GPU` | Force a device (`AUTO`, `NPU`, `GPU` or `CPU`) |
 
-You can also open `intel/last-100-litres.html` on its own, or [play online](https://sat17vik-lab.github.io/TheLast100L/). Both run without Intel AI, using rule-based AQUA.
+> **Quick-start alternatives:**
+> - Run `START_FAST_NO_LLM.bat` to start Intel AI without the language model.
+> - Open `last-100-litres.html` directly in a browser to play without Intel AI (AQUA falls back to rule-based analysis).
+> - Or [play the live game on Render](https://last-100-litres.onrender.com/) (rule-based AQUA, no Intel AI).
 
 ---
 
@@ -153,7 +166,20 @@ The storm breaks. You have one minute to open the right district valves (keys 1�
 **A** A City Survives · **B** The Hospital Remembers · **C** The People Remember · **D** A City Divided · **E** The Last Commander · **F** The Perfect Commander · **G** The Price of Power · **H** The Silent Commander · **I** The Truth Will Prevail
 
 ### Controls
-`WASD` move · `Shift` run · `Space` jump · mouse look (click the view first) · `E` interact · `M` city map · `1`–`5` speed (1× to 16×) · `P` pause · `I` Intel panel · `Esc` menu · `Enter` skip cinematic
+
+| Key | Action |
+| --- | --- |
+| `W` `A` `S` `D` | Move |
+| `Shift` | Run |
+| `Space` | Jump |
+| Mouse | Look (click the view first) |
+| `E` | Interact |
+| `M` | City map |
+| `1`–`5` | Simulation speed (`1x`, `2x`, `4x`, `8x`, `16x`) |
+| `P` | Pause |
+| `I` | Intel telemetry panel |
+| `Esc` | Menu |
+| `Enter` | Skip cinematic |
 
 ---
 
@@ -235,7 +261,7 @@ intel/        Intel AI edition: START_LAST100.bat, aqua_server.py (OpenVINO serv
 src/          Game source (Three.js 0.170, about 5,000 lines): simulation, world, NPCs, UI,
               conspiracy, First Rain epilogue, intel.js (OpenVINO bridge)
 tests/        Automated end-to-end tests (Microsoft Edge headless via playwright-core)
-docs/         Hosted build for GitHub Pages
+docs/         Prebuilt static bundle (docs/index.html)
 screenshots/  In-game screenshots
 WINDOWS_BUILD_AND_TEST_REPORT.txt   Build and test log from the Intel Windows laptop
 DEMO_SCRIPT.md                      The judging demo, step by step
@@ -248,9 +274,12 @@ DEMO_SCRIPT.md                      The judging demo, step by step
 
 ## 👥 Team
 
-**Satvik P · Sanjay S · Rajath Kiran Gowda · Nandu Krishna Ks**
+**Developers:** Satvik P · Sanjay S · Rajath Kiran Gowda S · Nandu Krishna KS
 
 <div align="center">
 <br>
 <b>💧 Every litre is a decision. Save water today. 💧</b>
 </div>
+
+
+Co-authored-by: Satvik P (https://github.com/sat17vik-lab)
