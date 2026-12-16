@@ -13,7 +13,7 @@
 ![Offline](https://img.shields.io/badge/Cloud-None.%20100%25%20local-2ea44f?style=for-the-badge)
 ![Three.js](https://img.shields.io/badge/Three.js-0.170-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 
-**Game for Good 2026 (CMRIT × Intel) · Track 1 · PS01 Rebuild India: Intelligent Cities**
+**Game for Good 2026 (CMRIT × Intel) · Track 3 · Humanity XP: Open Innovation**
 
 [▶ Play online](https://sat17vik-lab.github.io/TheLast100L/) · [Run the Intel AI edition](#-run-the-intel-ai-edition-recommended-for-judging) · [Intel technology](#-intel-technology-inside) · [Build & test report](WINDOWS_BUILD_AND_TEST_REPORT.txt) · [Demo script](DEMO_SCRIPT.md)
 
@@ -184,13 +184,25 @@ The storm breaks. You have one minute to open the right district valves (keys 1�
 
 ---
 
-## 🌍 Why this fits "Rebuild India: Intelligent Cities"
+## 🌍 Track 3 · Humanity XP: Open Innovation
 
-- **Intelligent infrastructure:** the player runs a city water network, and AI forecasting warns them *before* a district fails instead of after.
-- **AI that assists, not replaces:** AQUA's forecasts, plan optimisation and spoken briefings support the human Commander, who keeps every decision.
-- **Edge AI for public services:** all AI runs locally on an Intel AI PC with no cloud dependency. That matters when networks fail during a crisis, and it keeps city data private.
-- **Accountable governance:** the conspiracy shows how hidden reserves, illegal connections and falsified records make a water crisis deadlier, and lets the player expose them.
-- **A message that lasts:** the First Rain finale shows the fix (rainwater harvesting, recharge pits, leak repair) and ends with a call to save water today.
+**The societal challenge: water scarcity.** Climate change, droughts and failing infrastructure are pushing cities towards "day zero", when the taps run dry. When that happens, the hardest problem is not engineering but people: deciding who gets water, keeping public trust, and stopping the powerful from hoarding what is left. LAST 100 LITRES turns that challenge into an original, AI-powered game.
+
+- **Climate:** the drought is the backdrop of every decision, and the First Rain finale shows the long-term fix: rooftop rainwater harvesting, groundwater recharge pits, storage tanks and leak repair. The game closes with a direct call to save water today.
+- **Disaster management:** the player runs a 72-hour emergency response. They triage hospitals, homes, industry and public services, respond to pipeline leaks, protests and infrastructure failures, and learn that every litre has a cost.
+- **AI that assists, not replaces:** AQUA's Intel OpenVINO forecasts, plan optimisation and spoken briefings warn the Commander *before* a district fails. The human keeps every decision, as a real emergency team would.
+- **Governance and accountability:** the corruption investigation shows how hidden reserves, illegal connections and falsified records make a disaster deadlier, and lets the player expose them.
+- **Edge AI for crises:** all AI runs locally on an Intel AI PC with no cloud. That matters when networks fail in a disaster, and it keeps data private.
+- **Original:** an original story, world and characters, built from scratch for this hackathon. It is not a remake of an existing game.
+
+## ✅ How we meet the judging criteria
+
+| Criterion | Where to see it |
+|---|---|
+| **Creativity and gameplay innovation** (3) | First-person command centre, AI advisor you can talk to, corruption investigation with a connection board, a playable rain finale and 9 endings |
+| **Real-world relevance and impact** (2) | Water scarcity, disaster triage, hoarding and corruption, and a closing save-water message backed by real solutions |
+| **Meaningful Intel technology integration** (3) | Three OpenVINO workloads (neural forecaster, batched optimiser on every Intel device, INT4 LLM through OpenVINO GenAI), all driving gameplay |
+| **Technical execution and measurable demonstration** (2) | Measured on Intel: GPU 0.97 ms vs CPU 1.97 ms, 16.2 tokens/s, forecaster error 7.8 vs 11.0. Live telemetry panel (press **I**) and automated tests on Intel Windows |
 
 ---
 
